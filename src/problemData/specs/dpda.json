@@ -1,0 +1,94 @@
+{
+  "id": "dpda",
+  "name": "Deterministic Pushdown Automaton",
+  "category": "Context-Free",
+  "description": "Simulate a DPDA to recognize context-free languages using a stack.",
+  "details": {
+    "summary": "Test input strings on a deterministic pushdown automaton, where transitions can read from input and manipulate a stack.",
+    "difficulty": "intermediate",
+    "learningGoals": [
+      "Understand how stacks enable recognition of context-free languages.",
+      "Trace DPDA execution with stack operations: push and pop.",
+      "Recognize balanced parentheses, palindromes, and other bracket-matching patterns.",
+      "See why determinism matters: no ambiguity in stack manipulation."
+    ],
+    "examples": [
+      "Balanced parentheses: aabb",
+      "Equal a's followed by equal b's: aaabbb",
+      "Palindromes over {a,b}"
+    ],
+    "notes": [
+      "Stack operations are deterministic—each transition specifies exactly what to push/pop.",
+      "Epsilon (ε) transitions on input don't consume symbols but can manipulate the stack.",
+      "Acceptance is based on reaching a final state (not stack emptiness).",
+      "Undefined transitions cause rejection."
+    ],
+    "complexity": {
+      "time": "O(n) where n is input length",
+      "space": "O(n) in worst case for stack depth"
+    }
+  },
+  "visualizationType": "pushdown",
+  "tags": ["automata", "pushdown", "stack", "context-free"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "inputs": [
+    {
+      "key": "states",
+      "label": "States",
+      "type": "text",
+      "defaultValue": "q0, q1, qf",
+      "description": "Comma-separated list of state names."
+    },
+    {
+      "key": "alphabet",
+      "label": "Input Alphabet",
+      "type": "text",
+      "defaultValue": "a, b",
+      "description": "Comma-separated list of input symbols."
+    },
+    {
+      "key": "stackAlphabet",
+      "label": "Stack Alphabet",
+      "type": "text",
+      "defaultValue": "Z, A",
+      "description": "Comma-separated list of stack symbols."
+    },
+    {
+      "key": "transitions",
+      "label": "Transitions",
+      "type": "textarea",
+      "defaultValue": "q0,a,Z->q0,AZ\nq0,a,A->q0,AA\nq0,b,A->q1,ε\nq1,b,A->q1,ε\nq1,ε,Z->qf,Z",
+      "description": "Format: state,input,pop->state,push. Use ε for epsilon. One per line."
+    },
+    {
+      "key": "startState",
+      "label": "Start State",
+      "type": "text",
+      "defaultValue": "q0",
+      "description": "Initial state."
+    },
+    {
+      "key": "acceptStates",
+      "label": "Accept States",
+      "type": "text",
+      "defaultValue": "qf",
+      "description": "Comma-separated list of accepting states."
+    },
+    {
+      "key": "startStack",
+      "label": "Initial Stack Symbol",
+      "type": "text",
+      "defaultValue": "Z",
+      "description": "The bottom-of-stack marker."
+    },
+    {
+      "key": "inputString",
+      "label": "Input String",
+      "type": "text",
+      "defaultValue": "aabb",
+      "description": "String to test against the automaton."
+    }
+  ]
+}

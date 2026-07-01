@@ -1,0 +1,94 @@
+{
+  "id": "npda",
+  "name": "Nondeterministic Pushdown Automaton",
+  "category": "Context-Free",
+  "description": "Simulate an NPDA with multiple computation branches and stack operations.",
+  "details": {
+    "summary": "Explore nondeterministic pushdown automata where multiple transitions can fire simultaneously, all exploring different stack states.",
+    "difficulty": "advanced",
+    "learningGoals": [
+      "Understand nondeterminism combined with stack operations.",
+      "Trace multiple branching paths simultaneously with stack variations.",
+      "Recognize the power of nondeterminism in simplifying language recognition.",
+      "See how NPDAs can solve problems easier than DPDAs."
+    ],
+    "examples": [
+      "Strings matching a^n b^n or a^n b^(2n)",
+      "Complex palindromes requiring guessing",
+      "Languages easier to specify nondeterministically"
+    ],
+    "notes": [
+      "Multiple transitions on the same input/stack-top pair create branching.",
+      "Epsilon transitions allow silent stack manipulation and state changes.",
+      "Acceptance requires at least one execution path reaching a final state.",
+      "The solver visualizes all active branches to show nondeterministic exploration."
+    ],
+    "complexity": {
+      "time": "O(n * |Q| * |Γ|^n) worst-case exponential in input length",
+      "space": "O(|branches|) for tracking all active computation paths"
+    }
+  },
+  "visualizationType": "pushdown",
+  "tags": ["automata", "nondeterministic", "pushdown", "stack", "context-free"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "inputs": [
+    {
+      "key": "states",
+      "label": "States",
+      "type": "text",
+      "defaultValue": "q0, q1, q2, qf",
+      "description": "Comma-separated list of state names."
+    },
+    {
+      "key": "alphabet",
+      "label": "Input Alphabet",
+      "type": "text",
+      "defaultValue": "a, b",
+      "description": "Comma-separated list of input symbols."
+    },
+    {
+      "key": "stackAlphabet",
+      "label": "Stack Alphabet",
+      "type": "text",
+      "defaultValue": "Z, A",
+      "description": "Comma-separated list of stack symbols."
+    },
+    {
+      "key": "transitions",
+      "label": "Transitions",
+      "type": "textarea",
+      "defaultValue": "q0,a,Z->q0,AZ\nq0,a,A->q0,AA\nq0,b,A->q1,ε\nq1,b,A->q1,ε\nq0,ε,Z->q2,Z\nq2,b,Z->qf,Z",
+      "description": "Format: state,input,pop->state,push. Use ε for epsilon. One per line."
+    },
+    {
+      "key": "startState",
+      "label": "Start State",
+      "type": "text",
+      "defaultValue": "q0",
+      "description": "Initial state."
+    },
+    {
+      "key": "acceptStates",
+      "label": "Accept States",
+      "type": "text",
+      "defaultValue": "qf",
+      "description": "Comma-separated list of accepting states."
+    },
+    {
+      "key": "startStack",
+      "label": "Initial Stack Symbol",
+      "type": "text",
+      "defaultValue": "Z",
+      "description": "The bottom-of-stack marker."
+    },
+    {
+      "key": "inputString",
+      "label": "Input String",
+      "type": "text",
+      "defaultValue": "aaabbb",
+      "description": "String to test against the automaton."
+    }
+  ]
+}

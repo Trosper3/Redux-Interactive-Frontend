@@ -1,0 +1,54 @@
+{
+  "id": "knapsack",
+  "name": "0/1 Knapsack Problem",
+  "category": "NP-Complete",
+  "description": "Choose the best set of items without exceeding the capacity.",
+  "details": {
+    "summary": "Balance weight and value to choose the most profitable subset of items.",
+    "difficulty": "intermediate",
+    "learningGoals": [
+      "Understand the 0/1 knapsack recurrence.",
+      "See how the optimal subset is reconstructed from the DP table.",
+      "Compare the knapsack instance with its subset sum reduction."
+    ],
+    "examples": ["Laptop, 3, 9", "Camera, 4, 12", "Jacket, 5, 10"],
+    "notes": [
+      "Items are entered one per line as name, weight, value.",
+      "The subset sum reduction is shown only when the encoding is valid."
+    ],
+    "complexity": {
+      "time": "O(nW) for the classic dynamic-programming solver",
+      "space": "O(nW) for reconstruction support"
+    }
+  },
+  "visualizationType": "dpgrid",
+  "tags": ["optimization", "dynamic-programming", "reduction"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "transformations": [
+    {
+      "id": "knapsack-to-subset-sum",
+      "label": "Convert to Subset Sum",
+      "kind": "reduction",
+      "targetProblemId": "subset-sum",
+      "description": "Encode the knapsack instance as a subset sum problem."
+    }
+  ],
+  "inputs": [
+    {
+      "key": "items",
+      "label": "Items",
+      "type": "textarea",
+      "defaultValue": "Laptop, 3, 9\nBook, 2, 5\nCamera, 4, 12\nJacket, 5, 10\nSnack, 1, 2",
+      "description": "One item per line: name, weight, value."
+    },
+    {
+      "key": "capacity",
+      "label": "Capacity",
+      "type": "number",
+      "defaultValue": 7,
+      "description": "Maximum total weight allowed."
+    }
+  ]
+}

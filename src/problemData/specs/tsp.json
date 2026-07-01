@@ -1,0 +1,55 @@
+{
+  "id": "tsp",
+  "name": "Traveling Salesman Problem",
+  "category": "NP-Hard",
+  "description": "Find a short tour through all cities.",
+  "details": {
+    "summary": "Compare heuristic and exact strategies for finding a short closed tour.",
+    "difficulty": "advanced",
+    "learningGoals": [
+      "Understand how tour length changes with different algorithm choices.",
+      "Compare greedy and exact search strategies.",
+      "Observe how step playback highlights the current route."
+    ],
+    "examples": ["A, 80, 80", "B, 210, 60", "C, 360, 120"],
+    "notes": [
+      "Coordinates are interpreted directly on the canvas.",
+      "Use the start city field to anchor the initial tour."
+    ],
+    "complexity": {
+      "time": "Depends on the selected algorithm",
+      "space": "Depends on the selected algorithm"
+    }
+  },
+  "visualizationType": "geometry",
+  "tags": ["optimization", "heuristics", "exact"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "inputs": [
+    {
+      "key": "cities",
+      "label": "Cities",
+      "type": "textarea",
+      "defaultValue": "A, 80, 80\nB, 210, 60\nC, 360, 120\nD, 320, 290\nE, 140, 300",
+      "description": "One city per line: name, x, y."
+    },
+    {
+      "key": "startCity",
+      "label": "Start City",
+      "type": "text",
+      "defaultValue": "A"
+    },
+    {
+      "key": "algorithm",
+      "label": "Algorithm",
+      "type": "select",
+      "defaultValue": "tsp-nearest-neighbor",
+      "description": "Choose the TSP strategy to visualize.",
+      "options": [
+        { "label": "Nearest Neighbor", "value": "tsp-nearest-neighbor" },
+        { "label": "Brute Force", "value": "tsp-brute-force" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "subset-sum",
+  "name": "Subset Sum Problem",
+  "category": "NP-Complete",
+  "description": "Find a subset of items whose sum equals a target value.",
+  "details": {
+    "summary": "Determine if there exists a subset of the given items that sums to the target value.",
+    "difficulty": "intermediate",
+    "learningGoals": [
+      "Understand dynamic programming solution for subset sum",
+      "See the NP-Complete nature of the problem",
+      "Reconstruct the actual subset from the DP table"
+    ],
+    "examples": ["5", "10", "15", "20"],
+    "notes": [
+      "Items are entered one per line as a single number.",
+      "The solver uses dynamic programming to find if a subset exists.",
+      "TODO: rename the reduction / visualization labels for clarity if the graph-style preview is expanded later."
+    ],
+    "complexity": {
+      "time": "O(n*S) where S is the target sum",
+      "space": "O(n*S) for the DP table"
+    }
+  },
+  "visualizationType": "grid",
+  "tags": ["optimization", "dynamic-programming", "decision-problem"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "transformations": [
+    {
+      "id": "subset-sum-to-knapsack",
+      "label": "Convert to Knapsack",
+      "kind": "reduction",
+      "targetProblemId": "knapsack",
+      "description": "Encode subset sum as a knapsack instance.",
+      "recommended": true
+    }
+  ],
+  "inputs": [
+    {
+      "key": "items",
+      "label": "Items (one per line)",
+      "type": "textarea",
+      "defaultValue": "5\n10\n15\n20\n25",
+      "description": "Each line contains one integer."
+    },
+    {
+      "key": "target_sum",
+      "label": "Target Sum",
+      "type": "number",
+      "defaultValue": 30,
+      "description": "The sum we want to find as a subset."
+    }
+  ]
+}

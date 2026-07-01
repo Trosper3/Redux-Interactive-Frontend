@@ -1,0 +1,62 @@
+{
+  "id": "regex",
+  "name": "Regular Expressions",
+  "category": "P",
+  "description": "Match sample strings and visualize the equivalent DFA.",
+  "details": {
+    "summary": "Test strings against a regular expression and optionally inspect the NFA-to-DFA reduction.",
+    "difficulty": "intro",
+    "learningGoals": [
+      "Understand how regex syntax maps to language matching.",
+      "See how Thompson construction builds an NFA.",
+      "Compare the NFA with the equivalent DFA."
+    ],
+    "examples": ["a(b|c)*", "ab*", "(0|1)*101"],
+    "notes": [
+      "Anchoring is applied automatically with ^ and $.",
+      "Supported reduction syntax is intentionally limited to keep the visualizer readable."
+    ],
+    "complexity": {
+      "time": "O(n) per sample for matching, plus construction overhead for reductions",
+      "space": "O(n) for displayed sample tracking"
+    }
+  },
+  "visualizationType": "automaton",
+  "tags": ["automata", "matching", "conversion"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "transformations": [
+    {
+      "id": "regex-to-nfa",
+      "label": "Convert to NFA",
+      "kind": "conversion",
+      "targetProblemId": "nfa",
+      "description": "Build a Thompson NFA from the regex pattern.",
+      "recommended": true
+    },
+    {
+      "id": "regex-to-dfa",
+      "label": "Convert to DFA",
+      "kind": "conversion",
+      "targetProblemId": "dfa",
+      "description": "Construct an equivalent DFA from the same pattern."
+    }
+  ],
+  "inputs": [
+    {
+      "key": "pattern",
+      "label": "Pattern",
+      "type": "text",
+      "defaultValue": "a(b|c)*",
+      "description": "Anchored automatically with ^ and $."
+    },
+    {
+      "key": "inputString",
+      "label": "Input String",
+      "type": "text",
+      "defaultValue": "ab",
+      "description": "The string to test against the regex pattern."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "dfa",
+  "name": "Deterministic Finite Automaton",
+  "category": "P",
+  "description": "Simulate a DFA and trace acceptance/rejection of input strings.",
+  "details": {
+    "summary": "Test input strings against a deterministic finite automaton, where each state has exactly one transition per symbol.",
+    "difficulty": "intro",
+    "learningGoals": [
+      "Understand state machines and deterministic transitions.",
+      "Trace string acceptance through explicit state paths.",
+      "Recognize the difference between accept and reject states."
+    ],
+    "examples": [
+      "Binary strings ending in 01",
+      "Strings with even count of 1s",
+      "Strings matching pattern ab*a"
+    ],
+    "notes": [
+      "DFAs must have exactly one outgoing transition per symbol from each state.",
+      "Undefined transitions lead to implicit rejection.",
+      "Input reaching an accept state results in acceptance."
+    ],
+    "complexity": {
+      "time": "O(n) where n is input length",
+      "space": "O(|Q| + |δ|) for states and transitions"
+    }
+  },
+  "visualizationType": "automaton",
+  "tags": ["automata", "deterministic", "simulation"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "inputs": [
+    {
+      "key": "states",
+      "label": "States",
+      "type": "text",
+      "defaultValue": "q0, q1, q2",
+      "description": "Comma-separated list of state names."
+    },
+    {
+      "key": "alphabet",
+      "label": "Alphabet",
+      "type": "text",
+      "defaultValue": "0, 1",
+      "description": "Comma-separated list of input symbols."
+    },
+    {
+      "key": "transitions",
+      "label": "Transitions",
+      "type": "textarea",
+      "defaultValue": "q0,0->q1\nq1,1->q2\nq2,0->q0",
+      "description": "Format: source,symbol->target, one per line."
+    },
+    {
+      "key": "startState",
+      "label": "Start State",
+      "type": "text",
+      "defaultValue": "q0",
+      "description": "Initial state when processing begins."
+    },
+    {
+      "key": "acceptStates",
+      "label": "Accept States",
+      "type": "text",
+      "defaultValue": "q2",
+      "description": "Comma-separated list of accepting states."
+    },
+    {
+      "key": "inputString",
+      "label": "Input String",
+      "type": "text",
+      "defaultValue": "01",
+      "description": "String to test against the automaton."
+    }
+  ]
+}

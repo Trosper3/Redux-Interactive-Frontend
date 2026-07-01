@@ -1,0 +1,31 @@
+{
+  "id": "pump-scheduling",
+  "name": "Pump Scheduling",
+  "category": "NP-Hard",
+  "description": "Schedule a set of pumps over a 24-hour horizon to meet demand at minimum energy cost.",
+  "details": {
+    "summary": "Given a water distribution network with pumps, a storage tank, and hourly demand, find the on/off schedule that satisfies minimum tank level constraints while minimizing total energy cost.",
+    "difficulty": "advanced",
+    "learningGoals": [
+      "Understand why pump scheduling is NP-Hard (binary on/off decisions over time).",
+      "See how peak vs off-peak electricity tariffs influence scheduling.",
+      "Observe the trade-off between startup costs and energy savings from time-shifting."
+    ],
+    "examples": ["3 pumps, 24-hour horizon, peak hours 07-10 and 17-21"],
+    "notes": [
+      "Each pump has a flow rate (GPM), power draw (kW), and startup cost.",
+      "The tank must stay above a minimum level throughout the day.",
+      "Peak and off-peak tariffs encourage running pumps outside peak windows."
+    ],
+    "complexity": {
+      "time": "Exponential in the worst case (2^(pumps × hours) combinations)",
+      "space": "O(pumps × hours) for the schedule matrix"
+    }
+  },
+  "visualizationType": "graph",
+  "tags": ["scheduling", "optimization", "np-hard", "energy"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "inputs": []
+}

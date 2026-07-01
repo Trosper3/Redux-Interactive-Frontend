@@ -1,0 +1,60 @@
+{
+  "id": "clique",
+  "name": "Clique Problem",
+  "category": "NP-Complete",
+  "description": "Find the largest fully-connected subgraph (clique) in an undirected graph.",
+  "details": {
+    "summary": "Identify the largest subset of vertices where every pair is connected by an edge.",
+    "difficulty": "advanced",
+    "learningGoals": [
+      "Understand graph connectivity and complete subgraphs",
+      "See the clique's role in NP-Completeness theory",
+      "Observe the exponential growth of search space"
+    ],
+    "examples": [
+      "Graph with 5 nodes: A-B, A-C, A-D, B-C, B-D, C-D forms a clique of size 4",
+      "Complete graph on 6 vertices has a clique of size 6"
+    ],
+    "notes": [
+      "Enter edges as pairs separated by comma.",
+      "The graph is undirected.",
+      "TODO: clarify the naming for nearby subset-sum / reduction visualizations so the graph preview is easier to follow."
+    ],
+    "complexity": {
+      "time": "NP-Complete",
+      "space": "O(n^2) for adjacency matrix"
+    }
+  },
+  "visualizationType": "geometry",
+  "tags": ["graph-theory", "optimization", "np-complete"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "inputs": [
+    {
+      "key": "nodes",
+      "label": "Nodes",
+      "type": "text_list",
+      "defaultValue": "A, B, C, D, E",
+      "description": "Comma-separated list of node identifiers, or one per line."
+    },
+    {
+      "key": "edges",
+      "label": "Edges (source,target per line)",
+      "type": "textarea",
+      "defaultValue": "A,B\nA,C\nA,D\nB,C\nB,D\nC,D\nB,E",
+      "description": "One edge per line as 'NodeA,NodeB' or 'NodeA-NodeB'."
+    },
+    {
+      "key": "algorithm",
+      "label": "Algorithm",
+      "type": "select",
+      "defaultValue": "brute-force",
+      "description": "Choose how the clique search should run.",
+      "options": [
+        { "label": "Brute Force", "value": "brute-force" },
+        { "label": "Branch and Bound", "value": "branch-and-bound" }
+      ]
+    }
+  ]
+}

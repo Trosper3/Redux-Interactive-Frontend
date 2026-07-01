@@ -1,0 +1,90 @@
+{
+  "id": "nfa",
+  "name": "Nondeterministic Finite Automaton",
+  "category": "P",
+  "description": "Simulate an NFA and optionally convert to DFA via subset construction.",
+  "details": {
+    "summary": "Explore nondeterminism by testing input strings on NFAs, where states can have multiple transitions per symbol and epsilon transitions.",
+    "difficulty": "intermediate",
+    "learningGoals": [
+      "Understand nondeterministic state transitions and epsilon-closures.",
+      "Trace multiple computation paths simultaneously.",
+      "Learn the subset construction algorithm to convert NFA to DFA.",
+      "See how DFA state explosion relates to NFA branch tracking."
+    ],
+    "examples": [
+      "Strings with multiple valid paths",
+      "Epsilon transitions in action",
+      "Common regex patterns like (a|b)*abb"
+    ],
+    "notes": [
+      "Epsilon (ε) transitions are free moves that consume no input.",
+      "Multiple transitions on the same symbol create branching paths.",
+      "Acceptance requires at least one path ending in an accept state.",
+      "The DFA reduction uses subset construction—each DFA state is a set of NFA states."
+    ],
+    "complexity": {
+      "time": "O(n) for NFA simulation, O(2^|Q|) worst-case for DFA generation",
+      "space": "O(|Q|) for NFA, O(2^|Q|) for reduced DFA"
+    }
+  },
+  "visualizationType": "automaton",
+  "tags": ["automata", "nondeterministic", "subset-construction"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "transformations": [
+    {
+      "id": "nfa-to-dfa",
+      "label": "Convert to DFA",
+      "kind": "conversion",
+      "targetProblemId": "dfa",
+      "description": "Apply subset construction to build the equivalent DFA.",
+      "recommended": true
+    }
+  ],
+  "inputs": [
+    {
+      "key": "states",
+      "label": "States",
+      "type": "text",
+      "defaultValue": "q0, q1, q2",
+      "description": "Comma-separated list of state names."
+    },
+    {
+      "key": "alphabet",
+      "label": "Alphabet",
+      "type": "text",
+      "defaultValue": "0, 1",
+      "description": "Comma-separated list of input symbols."
+    },
+    {
+      "key": "transitions",
+      "label": "Transitions",
+      "type": "textarea",
+      "defaultValue": "q0,0->q0\nq0,0->q1\nq1,1->q2\nq1,ε->q0",
+      "description": "Format: source,symbol->target, use ε for epsilon. One per line."
+    },
+    {
+      "key": "startState",
+      "label": "Start State",
+      "type": "text",
+      "defaultValue": "q0",
+      "description": "Initial state when processing begins."
+    },
+    {
+      "key": "acceptStates",
+      "label": "Accept States",
+      "type": "text",
+      "defaultValue": "q2",
+      "description": "Comma-separated list of accepting states."
+    },
+    {
+      "key": "inputString",
+      "label": "Input String",
+      "type": "text",
+      "defaultValue": "01",
+      "description": "String to test against the automaton."
+    }
+  ]
+}

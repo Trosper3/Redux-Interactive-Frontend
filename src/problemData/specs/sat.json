@@ -1,0 +1,66 @@
+{
+  "id": "sat",
+  "name": "Boolean Satisfiability (SAT)",
+  "category": "NP-Complete",
+  "description": "Determine if a Boolean formula can be satisfied by assigning truth values to variables.",
+  "details": {
+    "summary": "Find truth assignments for Boolean variables that make the entire formula evaluate to true.",
+    "difficulty": "advanced",
+    "learningGoals": [
+      "Understand CNF (Conjunctive Normal Form) encoding",
+      "Learn the SAT problem's central role in NP-Completeness",
+      "See clause satisfaction patterns during solver execution"
+    ],
+    "examples": ["(x1 ∨ ¬x2) ∧ (x2 ∨ x3)", "(¬x1 ∨ x2) ∧ (x1 ∨ ¬x3) ∧ (¬x2 ∨ x3)"],
+    "notes": [
+      "Formula must be in CNF (Conjunctive Normal Form).",
+      "Use ∨ for OR, ∧ for AND, ¬ for NOT."
+    ],
+    "complexity": {
+      "time": "NP-Complete (no known polynomial algorithm)",
+      "space": "O(2^n) in worst case for backtracking"
+    }
+  },
+  "visualizationType": "text",
+  "tags": ["logic", "satisfiability", "np-complete"],
+  "api": {
+    "solvePath": "/api/solve"
+  },
+  "transformations": [
+    {
+      "id": "sat-to-clique",
+      "label": "Convert to Clique",
+      "kind": "reduction",
+      "targetProblemId": "clique",
+      "description": "Map the CNF instance onto the clique construction used in the classic reduction.",
+      "recommended": true
+    }
+  ],
+  "inputs": [
+    {
+      "key": "formula",
+      "label": "Boolean Formula (CNF)",
+      "type": "textarea",
+      "defaultValue": "(x1 OR NOT x2) AND (x2 OR x3) AND (NOT x1 OR NOT x3)",
+      "description": "Enter clauses separated by AND, use OR for disjunction, NOT for negation."
+    },
+    {
+      "key": "num_variables",
+      "label": "Number of Variables",
+      "type": "number",
+      "defaultValue": 3,
+      "description": "Number of distinct Boolean variables to consider for the formula and brute-force truth table."
+    },
+    {
+      "key": "algorithm",
+      "label": "Algorithm",
+      "type": "select",
+      "defaultValue": "sat-bruteforce",
+      "description": "Choose the SAT search strategy. Brute force iterates a truth table; DPLL uses recursive backtracking and does not generate one.",
+      "options": [
+        { "label": "Brute Force", "value": "sat-bruteforce" },
+        { "label": "Davis-Putnam-Logemann-Loveland (DPLL)", "value": "sat-dpll" }
+      ]
+    }
+  ]
+}
